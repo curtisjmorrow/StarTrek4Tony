@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starfleet Battles - Tactical Space Combat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="starfield"></div>
+
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <h1 class="title">STARFLEET BATTLES</h1>
+            <p class="subtitle">Tactical Space Combat Simulator</p>
+
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="playerName">Commander Name:</label>
+                    <input type="text" id="playerName" placeholder="Enter your name" maxlength="20">
+                </div>
+
+                <div class="form-group">
+                    <label>Select Your Vessel:</label>
+                    <div class="ship-selection">
+                        <div class="ship-option" data-ship="constitution">
+                            <div class="ship-icon">🛸</div>
+                            <h3>Constitution Class</h3>
+                            <p>Hull: 20 | Speed: 8</p>
+                            <p>Balanced cruiser</p>
+                        </div>
+                        <div class="ship-option" data-ship="klingon">
+                            <div class="ship-icon">⚔️</div>
+                            <h3>D7 Battle Cruiser</h3>
+                            <p>Hull: 18 | Speed: 9</p>
+                            <p>Fast attacker</p>
+                        </div>
+                        <div class="ship-option" data-ship="romulan">
+                            <div class="ship-icon">🔺</div>
+                            <h3>Bird of Prey</h3>
+                            <p>Hull: 15 | Speed: 10</p>
+                            <p>High speed striker</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="joinButton" class="btn-primary">ENGAGE</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameScreen" class="screen">
+        <div class="hud-top">
+            <div class="status-panel">
+                <h2 id="playerStatus">Commander: <span id="currentPlayer"></span></h2>
+                <div id="turnIndicator" class="turn-indicator">Waiting for players...</div>
+            </div>
+
+            <div class="ship-status">
+                <h3>Your Ship Status</h3>
+                <div class="status-bars">
+                    <div class="status-item">
+                        <span>Hull:</span>
+                        <div class="bar"><div id="hullBar" class="bar-fill"></div></div>
+                        <span id="hullText">20/20</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Forward Shield:</span>
+                        <div class="bar"><div id="shieldFBar" class="bar-fill"></div></div>
+                        <span id="shieldFText">10/10</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Aft Shield:</span>
+                        <div class="bar"><div id="shieldABar" class="bar-fill"></div></div>
+                        <span id="shieldAText">8/8</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-container">
+            <div class="game-board">
+                <canvas id="gameCanvas"></canvas>
+            </div>
+
+            <div class="control-panel">
+                <h3>Command Console</h3>
+
+                <div class="control-section">
+                    <h4>Movement</h4>
+                    <div id="movementInfo">Movement Points: <span id="movementPoints">0</span></div>
+                    <p class="help-text">Click on the grid to move your ship</p>
+                </div>
+
+                <div class="control-section">
+                    <h4>Weapons Systems</h4>
+                    <div id="targetInfo">Target: <span id="currentTarget">None</span></div>
+                    <div class="weapon-buttons">
+                        <button id="phasersBtn" class="btn-weapon">Phasers</button>
+                        <button id="torpedoesBtn" class="btn-weapon">Torpedoes <span id="torpedoCount">(0)</span></button>
+                        <button id="disruptorsBtn" class="btn-weapon" style="display:none;">Disruptors</button>
+                    </div>
+                    <p class="help-text">Click enemy ship to target, then fire</p>
+                </div>
+
+                <div class="control-section">
+                    <h4>Actions</h4>
+                    <button id="readyBtn" class="btn-action">Ready for Battle</button>
+                    <button id="endTurnBtn" class="btn-action" style="display:none;">End Turn</button>
+                </div>
+
+                <div class="control-section">
+                    <h4>Combat Log</h4>
+                    <div id="combatLog" class="combat-log"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="players-list">
+            <h4>Active Commanders</h4>
+            <div id="playersList"></div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
